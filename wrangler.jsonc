@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "autonovaq-crm",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "routes": [{ "pattern": "crm.autonovaq.com", "custom_domain": true }],
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "autonovaq-crm", "database_id": "66a1cf36-4ef1-4635-a514-8682c99c0011", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "autonovaq-crm-files" }],
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": { "APP_URL": "https://crm.autonovaq.com" },
+  "observability": { "enabled": true }
+}
